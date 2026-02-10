@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakir Shaikh | Software Development Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --netflix-red: #e50914;
+            --netflix-dark: #141414;
+            --netflix-gray: #808080;
+            --netflix-light: #f5f5f1;
+        }
+
+        body {
+            background-color: var(--netflix-dark);
+            color: var(--netflix-light);
+            line-height: 1.4;
+        }
+
+        /* Netflix-like Header */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 10%, transparent);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .navbar.scrolled {
+            background-color: var(--netflix-dark);
+        }
+
+        .logo {
+            color: var(--netflix-red);
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--netflix-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--netflix-gray);
+        }
+
+        .hero-section {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--netflix-red), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--netflix-gray);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 4px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--netflix-red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #f40612;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(109, 109, 110, 0.9);
+            transform: scale(1.05);
+        }
+
+        /* Section Styling */
+        .section-title {
+            font-size: 2.2rem;
+            margin: 0 50px 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--netflix-red);
+            display: inline-block;
+        }
+
+        .section-container {
+            padding: 40px 50px;
+        }
+
+        /* Profile & Skills Row */
+        .profile-skills-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            color: var(--netflix-red);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            font-size: 1.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .skill-item {
+            background-color: rgba(64, 64, 64, 0.7);
+            padding: 12px 15px;
+            border-radius: 4px;
+            border-left: 4px solid var(--netflix-red);
+        }
+
+        .skill-item:hover {
+            background-color: rgba(64, 64, 64, 0.9);
+            transform: translateY(-3px);
+            transition: all 0.3s;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background-color: var(--netflix-red);
+        }
+
+        .timeline-item {
+            background-color: rgba(30, 30, 30, 0.9);
+            margin-bottom: 30px;
+            margin-left: 50px;
+            padding: 25px;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--netflix-red);
+            border: 4px solid var(--netflix-dark);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            color: var(--netflix-red);
+        }
+
+        .timeline-date {
+            color: var(--netflix-gray);
+            font-weight: bold;
+        }
+
+        /* Education & Certifications */
+        .edu-certs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .cert-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+
+        .cert-list li {
+            padding: 12px 15px;
+            background-color: rgba(64, 64, 64, 0.7);
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background-color: rgba(40, 40, 40, 0.9);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            background-color: var(--netflix-red);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--netflix-gray);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .profile-skills-row, .edu-certs {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .navbar {
+                padding: 20px 30px;
+            }
+            
+            .section-container {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Netflix-style Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">ZS</a>
+        <div class="nav-links">
+            <a href="#profile">Profile</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">ZAKIR SHAIKH</h1>
+            <p class="hero-subtitle">Software Development Engineer specializing in scalable backend systems, microservices, and real-time integrations with expertise in Django, RabbitMQ, and machine learning frameworks.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="window.open('#contact', '_self')">
+                    <i class="fas fa-envelope"></i> Contact Me
+                </button>
+                <button class="btn btn-secondary" onclick="window.open('https://github.com/SZakirM', '_blank')">
+                    <i class="fab fa-github"></i> View GitHub
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile & Skills Section -->
+    <div class="section-container">
+        <h2 class="section-title" id="profile">Profile & Skills</h2>
+        <div class="profile-skills-row">
+            <!-- Profile Card -->
+            <div class="card">
+                <h3><i class="fas fa-user"></i> Professional Profile</h3>
+                <p>Results-driven SDE with hands-on experience in designing and implementing scalable backend systems, microservices, and real-time integrations. Skilled in Django, RabbitMQ, and multiple databases (MySQL, PostgreSQL, MongoDB), with a strong foundation in machine learning frameworks such as Scikit-learn and TensorFlow.</p>
+                <p>Proven ability to optimize performance, enhance system reliability, and reduce incidents through automation and robust error handling. Experienced in Agile environments, collaborative development, and delivering high-impact solutions for e-commerce and enterprise integration projects.</p>
+            </div>
+
+            <!-- Skills Card -->
+            <div class="card" id="skills">
+                <h3><i class="fas fa-code"></i> Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <strong>Programming:</strong> Python, HTML, CSS
+                    </div>
+                    <div class="skill-item">
+                        <strong>Backend Frameworks:</strong> Django
+                    </div>
+                    <div class="skill-item">
+                        <strong>Messaging:</strong> RabbitMQ
+                    </div>
+                    <div class="skill-item">
+                        <strong>Databases:</strong> MySQL, PostgreSQL, MongoDB
+                    </div>
+                    <div class="skill-item">
+                        <strong>ML Frameworks:</strong> Scikit-learn, XGBoost, TensorFlow
+                    </div>
+                    <div class="skill-item">
+                        <strong>Practices:</strong> Agile/Scrum, Code Reviews, Documentation
+                    </div>
+                    <div class="skill-item">
+                        <strong>System Design:</strong> LLD and HLD
+                    </div>
+                    <div class="skill-item">
+                        <strong>Soft Skills:</strong> Problem Solving, Critical Thinking
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="section-container">
+        <h2 class="section-title" id="experience">Professional Experience</h2>
+        <div class="experience-timeline">
+            <!-- Current Experience -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3 class="timeline-title">Software Development Engineer 1 | Web Minds IT Solutions</h3>
+                    <div class="timeline-date">07/2024 - Current</div>
+                </div>
+                <p><strong>Backend Team (Current)</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                    <li>Implemented RabbitMQ clustering for WMSSOAR HA and integrated clustering workflows into CLI commands</li>
+                    <li>Designed and delivered CLI tools for managing RabbitMQ clustering and integrated them seamlessly into HA flow</li>
+                    <li>Collaborated with cross-functional teams to ensure high system availability in Enterprise, HA, and MSSP environments</li>
+                    <li>Actively worked on bug fixes, performance improvements, and customer-driven enhancements for backend services</li>
+                </ul>
+                <p><strong>Integration Team (First 1 year)</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Developed 30+ integrations with platforms including Exchange, OpenAI, AIAV, GitLab, GitHub, and others</li>
+                    <li>Delivered two solution packs: Continuous Delivery and AVAI</li>
+                    <li>Designed and implemented APIs and connectors, enabling seamless communication between WMS products and external platforms</li>
+                    <li>Ensured integrations followed security and scalability best practices</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education & Certifications -->
+    <div class="section-container">
+        <h2 class="section-title" id="education">Education & Certifications</h2>
+        <div class="edu-certs">
+            <!-- Education -->
+            <div class="card">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <ul class="cert-list">
+                    <li>
+                        <strong>Machine Learning</strong><br>
+                        Unified Mentor
+                    </li>
+                    <li>
+                        <strong>Bachelor of Engineering</strong><br>
+                        MMIT Pune
+                    </li>
+                    <li>
+                        <strong>Diploma Engineer</strong><br>
+                        Government Polytechnic Karad
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Certifications -->
+            <div class="card">
+                <h3><i class="fas fa-certificate"></i> Certifications & Achievements</h3>
+                <ul class="cert-list">
+                    <li>Python Programming Certification</li>
+                    <li>Participation in Auto India Racing Championship (AIRC)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="section-container">
+        <h2 class="section-title" id="contact">Contact Information</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                    <h3>Phone</h3>
+                    <p>+919067576090</p>
+                </div>
+            </div>
+            <div class="contact-item" onclick="window.location.href='mailto:zakir.sk6090@gmail.com'">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h3>Email</h3>
+                    <p>zakir.sk6090@gmail.com</p>
+                </div>
+            </div>
+            <div class="contact-item" onclick="window.open('https://www.linkedin.com/in/zakir-shaikh-4010122b9', '_blank')">
+                <div class="contact-icon">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+                <div>
+                    <h3>LinkedIn</h3>
+                    <p>linkedin.com/in/zakir-shaikh-4010122b9</p>
+                </div>
+            </div>
+            <div class="contact-item" onclick="window.open('https://github.com/SZakirM', '_blank')">
+                <div class="contact-icon">
+                    <i class="fab fa-github"></i>
+                </div>
+                <div>
+                    <h3>GitHub</h3>
+                    <p>github.com/SZakirM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Zakir Shaikh. All rights reserved.</p>
+       
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
